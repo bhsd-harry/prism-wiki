@@ -44,8 +44,8 @@ const highlightWithLines = ($block: JQuery, cdn: string): Promise<void> => {
 			}
 			const lines: string[] = [],
 				offset = start > 1 ? start - 1 : 0;
-			for (let i = 0, cur = 0; i < linenos.length; i++) {
-				if (linenos[i]!.parentElement?.matches('.hll')) {
+			for (let i = 0, cur = 0; i <= linenos.length; i++) {
+				if (linenos[i]?.parentElement?.matches('.hll')) {
 					cur ||= i + 1;
 				} else if (cur) {
 					const end = i + offset;
@@ -100,34 +100,38 @@ const main = async ($content: JQuery, cdn = CDN): Promise<void> => {
 	const $block = $content.find('pre, code')
 		.filter((_, {className}) => /(?<!\S)lang(?:uage)?-/iu.test(className));
 	await highlightWithLines($block, cdn);
-	$(document.body).on('dblclick', 'pre, code', function(this: HTMLElement) {
-		if (/(?<!\S)lang(?:uage)?-/iu.test(this.className)) {
-			return;
-		} else if (setSyntaxHighlightLang(this)) {
-			void highlightWithLines($(this), cdn);
-			return;
-		}
-		(async () => {
-			try {
-				const result = await OO.ui.prompt(
-					'Language',
-					{
-						actions: [
-							{label: mw.msg('ooui-dialog-message-reject')},
-							{
-								label: mw.msg('ooui-dialog-message-accept'),
-								flags: ['primary', 'progressive'],
-								action: 'accept',
-							},
-						],
-					},
-				);
-				if (result) {
-					void highlightWithLines($(this).addClass(getAlias(result)), cdn);
-				}
-			} catch {}
-		})();
-	});
+
+	$(document.body).off('dblclick.prism', 'pre, code')
+		.on('dblclick.prism', 'pre, code', function(this: HTMLElement, e) {
+			if (/(?<!\S)lang(?:uage)?-/iu.test(this.className)) {
+				return;
+			}
+			e.stopPropagation();
+			if (setSyntaxHighlightLang(this)) {
+				void highlightWithLines($(this), cdn);
+				return;
+			}
+			(async () => {
+				try {
+					const result = await OO.ui.prompt(
+						'Language',
+						{
+							actions: [
+								{label: mw.msg('ooui-dialog-message-reject')},
+								{
+									label: mw.msg('ooui-dialog-message-accept'),
+									flags: ['primary', 'progressive'],
+									action: 'accept',
+								},
+							],
+						},
+					);
+					if (result) {
+						void highlightWithLines($(this).addClass(getAlias(result)), cdn);
+					}
+				} catch {}
+			})();
+		});
 };
 
 mw.hook('wikipage.content').add(($content: JQuery) => {

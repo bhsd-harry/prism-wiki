@@ -29,7 +29,7 @@ const getTo = (node: AstNodes): number => node.getAbsoluteIndex() + String(node)
 export default (Prism: typeof PrismJS, Parser: typeof MiniParser | typeof FullParser, theme?: string): void => {
 	const wiki = {};
 	Prism.languages['wiki'] = wiki;
-	Object.assign(Parser, {internal: true});
+	Object.assign(Parser, {internal: true, viewOnly: true});
 
 	// 自定义Wiki语法高亮
 	const keyword = 'keyword',

@@ -49,7 +49,7 @@ Object.assign(globalThis, {
 				Prism.highlightElement(pre.firstElementChild!, false, () => {
 					highlighting = false;
 				});
-			}, 1000) as unknown as number;
+			}, 1000);
 		}
 	});
 	textarea.dispatchEvent(new InputEvent('input'));

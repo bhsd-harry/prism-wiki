@@ -1,4 +1,14 @@
 <!-- markdownlint-disable first-line-h1 line-length -->
+## v2.5.2
+
+*2026-11-29*
+
+**Fixed**
+
+- [`Line-highlight`](https://prismjs.com/plugins/line-highlight/) for the last line when re-highlighting a code block highlighted by [Extension:SyntaxHighlight](https://www.mediawiki.org/wiki/Extension:SyntaxHighlight)
+- Incompatibility with AJAX-based previews
+- Performance degradation
+
 ## v2.5.1
 
 *2026-11-08*

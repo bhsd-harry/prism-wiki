@@ -59,6 +59,7 @@ const jsonTagRegex = new RegExp(String.raw`</(?:${[...jsonTags].join('|')})\s*>`
 		wiki: [],
 	},
 	regex = getRegex(langs);
+let registered = false;
 
 export default async ($block: JQuery, cdn: string): Promise<void> => {
 	if ($block.length === 0) {
@@ -138,6 +139,33 @@ export default async ($block: JQuery, cdn: string): Promise<void> => {
 		registerWiki(Prism, Parser, theme);
 	}
 
+	// 注册Prism钩子
+	if (!registered) {
+		registered = true;
+		Prism.hooks.add('complete', ({element}) => {
+			if (element && element.textContent !== $(element).data('raw')) {
+				console.error('Prism代码高亮失败！', element);
+			}
+		});
+
+		// Prism插件冲突修复
+		Prism.hooks.all['complete'] = Prism.hooks.all['complete']!
+			.filter(hook => !String(hook).includes('Prism.plugins.lineHighlight'));
+		const getLineHighlightHook = (hasLineNumbers?: boolean): hooks.HookCallback => ({element}) => {
+			const pre = element!.parentElement;
+			if (
+				pre?.tagName === 'PRE'
+				&& pre.hasAttribute('data-line')
+				&& (hasLineNumbers || !pre.classList.contains('line-numbers'))
+			) {
+				const mutateDom = (Prism.plugins['lineHighlight'] as LineHighlight).highlightLines(pre);
+				mutateDom();
+			}
+		};
+		Prism.hooks.add('complete', getLineHighlightHook());
+		Prism.hooks.add('line-numbers', getLineHighlightHook(true));
+	}
+
 	// 执行代码高亮
 	$block.filter('pre').wrapInner('<code>').children('code')
 		.add($block.filter('code'))
@@ -145,26 +173,4 @@ export default async ($block: JQuery, cdn: string): Promise<void> => {
 			$(code).data('raw', code.textContent);
 			Prism.highlightElement(code);
 		});
-	Prism.hooks.add('complete', ({element}) => {
-		if (element && element.textContent !== $(element).data('raw')) {
-			console.error('Prism代码高亮失败！', element);
-		}
-	});
-
-	// Prism插件冲突修复
-	Prism.hooks.all['complete'] = Prism.hooks.all['complete']!
-		.filter(hook => !String(hook).includes('Prism.plugins.lineHighlight'));
-	const getLineHighlightHook = (hasLineNumbers?: boolean): hooks.HookCallback => ({element}) => {
-		const pre = element!.parentElement;
-		if (
-			pre?.tagName === 'PRE'
-			&& pre.hasAttribute('data-line')
-			&& (hasLineNumbers || !pre.classList.contains('line-numbers'))
-		) {
-			const mutateDom = (Prism.plugins['lineHighlight'] as LineHighlight).highlightLines(pre);
-			mutateDom();
-		}
-	};
-	Prism.hooks.add('complete', getLineHighlightHook());
-	Prism.hooks.add('line-numbers', getLineHighlightHook(true));
 };
