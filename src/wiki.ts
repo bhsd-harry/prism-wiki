@@ -124,7 +124,7 @@ export default (Prism: typeof PrismJS, Parser: typeof MiniParser | typeof FullPa
 	Prism.tokenize = (s, grammar): (string | PrismJS.Token)[] => {
 		if (grammar === wiki) {
 			const code = s.replaceAll(/[\0\x7F]|\r$/gmu, ''),
-				root = (Parser as FullParser).parse(code, false, 'converter'),
+				root = (Parser as FullParser).parse(code, false, 11),
 				output: (string | PrismJS.Token)[] = [];
 			let cur: AstNodes = root,
 				last = 0,
