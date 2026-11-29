@@ -2000,7 +2000,7 @@
 	{
 		"desc": "dt/dd/dl test",
 		"wikitext": ":;;;::",
-		"parsed": "<symbol>:;;;::</>"
+		"parsed": "<symbol>:</><symbol>;</><symbol>;</><symbol>;::</>"
 	},
 	{
 		"desc": "[Before] HTML without raw HTML enabled ($wgRawHtml==false)",
@@ -3237,7 +3237,7 @@
 	{
 		"desc": "Common prefix ';'",
 		"wikitext": ";;;t3:::d3\n;;;;;t5::::::d5\n\n;t1\n;*t1:d1\n;*t1:d1",
-		"parsed": "<symbol>;;;</>t3<symbol>:::</>d3\n<symbol>;;;;;</>t5<symbol>:::::</>:d5\n\n<symbol>;</>t1\n<symbol>;*</>t1<symbol>:</>d1\n<symbol>;*</>t1:d1"
+		"parsed": "<symbol>;</><symbol>;</><symbol>;</>t3<symbol>:::</>d3\n<symbol>;</><symbol>;</><symbol>;</><symbol>;</><symbol>;</>t5<symbol>:::::</>:d5\n\n<symbol>;</>t1\n<symbol>;*</>t1<symbol>:</>d1\n<symbol>;*</>t1:d1"
 	},
 	{
 		"desc": "Extension tag in language conversion",
@@ -5171,7 +5171,7 @@
 	{
 		"desc": "Nesting: Multi-level (Parsoid only)",
 		"wikitext": ";t1:d1\n;;t2::d2\n;;;t3:::d3",
-		"parsed": "<symbol>;</>t1<symbol>:</>d1\n<symbol>;;</>t2<symbol>::</>d2\n<symbol>;;;</>t3<symbol>:::</>d3"
+		"parsed": "<symbol>;</>t1<symbol>:</>d1\n<symbol>;</><symbol>;</>t2<symbol>::</>d2\n<symbol>;</><symbol>;</><symbol>;</>t3<symbol>:::</>d3"
 	},
 	{
 		"desc": "Nesting: Test 2",
@@ -5181,17 +5181,17 @@
 	{
 		"desc": "Nesting: Test 3",
 		"wikitext": ":;t1\n::::d2",
-		"parsed": "<symbol>:;</>t1\n<symbol>::::</>d2"
+		"parsed": "<symbol>:</><symbol>;</>t1\n<symbol>::::</>d2"
 	},
 	{
 		"desc": "Nesting: Test 4",
 		"wikitext": "::;t3\n:::d3",
-		"parsed": "<symbol>::;</>t3\n<symbol>:::</>d3"
+		"parsed": "<symbol>::</><symbol>;</>t3\n<symbol>:::</>d3"
 	},
 	{
 		"desc": "Mixed Lists: Test 1",
 		"wikitext": ":;*foo\n::*bar\n:;baz",
-		"parsed": "<symbol>:;*</>foo\n<symbol>::*</>bar\n<symbol>:;</>baz"
+		"parsed": "<symbol>:</><symbol>;*</>foo\n<symbol>::*</>bar\n<symbol>:</><symbol>;</>baz"
 	},
 	{
 		"desc": "Mixed Lists: Test 2",
@@ -5246,12 +5246,12 @@
 	{
 		"desc": "Mixed Lists: Test 13",
 		"wikitext": "*#*#;*;;foo : bar\n*#*#;boo : baz",
-		"parsed": "<symbol>*#*#;*;</><symbol>;</>foo <symbol>:</> bar\n<symbol>*#*#</><symbol>;</>boo <symbol>:</> baz"
+		"parsed": "<symbol>*#*#</><symbol>;*</><symbol>;</><symbol>;</>foo <symbol>:</> bar\n<symbol>*#*#</><symbol>;</>boo <symbol>:</> baz"
 	},
 	{
 		"desc": "colons occurring in tags",
 		"wikitext": ";a:b\n;'''a:b'''\n;<i>a:b</i>\n;<span>a:b</span>\n;<div>a:b</div>\n;<div>a\n:b</div>\n;{{1x|a:b}}\n;{{1x|''a:b''}}\n;;;''a:b''",
-		"parsed": "<symbol>;</>a<symbol>:</>b\n<symbol>;</><symbol bold>'''</>a:b<symbol bold>'''</>\n<symbol>;</><tag>&lt;i</><tag>&gt;</>a:b<tag>&lt;/i</><tag>&gt;</>\n<symbol>;</><tag>&lt;span</><tag>&gt;</>a:b<tag>&lt;/span</><tag>&gt;</>\n<symbol>;</><tag>&lt;div</><tag>&gt;</>a:b<tag>&lt;/div</><tag>&gt;</>\n<symbol>;</><tag>&lt;div</><tag>&gt;</>a\n<symbol>:</>b<tag>&lt;/div</><tag>&gt;</>\n<symbol>;</><function>{{</><function bold mw-link>1x</><function>|</>a:b<function>}}</>\n<symbol>;</><function>{{</><function bold mw-link>1x</><function>|</><symbol bold>''</>a:b<symbol bold>''</><function>}}</>\n<symbol>;;;</><symbol bold>''</>a:b<symbol bold>''</>"
+		"parsed": "<symbol>;</>a<symbol>:</>b\n<symbol>;</><symbol bold>'''</>a:b<symbol bold>'''</>\n<symbol>;</><tag>&lt;i</><tag>&gt;</>a:b<tag>&lt;/i</><tag>&gt;</>\n<symbol>;</><tag>&lt;span</><tag>&gt;</>a:b<tag>&lt;/span</><tag>&gt;</>\n<symbol>;</><tag>&lt;div</><tag>&gt;</>a:b<tag>&lt;/div</><tag>&gt;</>\n<symbol>;</><tag>&lt;div</><tag>&gt;</>a\n<symbol>:</>b<tag>&lt;/div</><tag>&gt;</>\n<symbol>;</><function>{{</><function bold mw-link>1x</><function>|</>a:b<function>}}</>\n<symbol>;</><function>{{</><function bold mw-link>1x</><function>|</><symbol bold>''</>a:b<symbol bold>''</><function>}}</>\n<symbol>;</><symbol>;</><symbol>;</><symbol bold>''</>a:b<symbol bold>''</>"
 	},
 	{
 		"desc": "colons and tables 1",
@@ -12310,7 +12310,7 @@
 	{
 		"desc": "Fostered content in tables: Lists",
 		"wikitext": "{|\n|-\n*a\n*b\n|}",
-		"parsed": "<symbol>{|</><symbol>\n|-</><deleted>\n</><symbol>*</><deleted>a</><deleted>\n</><symbol>*</><deleted>b</><symbol>\n|}</>"
+		"parsed": "<symbol>{|</><symbol>\n|-</><deleted>\n</><symbol>*</><deleted>a\n</><symbol>*</><deleted>b</><symbol>\n|}</>"
 	},
 	{
 		"desc": "Template generated table cell with attributes",

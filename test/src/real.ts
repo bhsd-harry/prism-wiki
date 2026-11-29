@@ -1,4 +1,9 @@
 import {execute} from '@bhsd/test-util';
-import {parse} from './parser.js';
+import {getParse} from './parser.js';
 
-void execute(parse);
+const wikiparser = getParse(),
+	wikilint = getParse(true);
+void execute(wikitext => {
+	wikiparser(wikitext);
+	wikilint(wikitext);
+});

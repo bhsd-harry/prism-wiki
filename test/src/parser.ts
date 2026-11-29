@@ -1,15 +1,9 @@
-/* eslint-disable unicorn/no-top-level-side-effects */
 import assert from 'assert';
-import Parser1 from 'wikiparser-node';
-import Parser2 from 'wikilint';
+import WikiParser from 'wikiparser-node';
+import WikiLint from 'wikilint';
 import registerWiki from 'prism-wiki';
 import {esc} from '@bhsd/test-util/parser';
-import {green} from '@bhsd/nodejs';
 import type * as PrismJS from 'prismjs';
-
-const isWikiLint = process.env['PARSER'] === 'wikilint',
-	Parser = isWikiLint ? Parser2 : Parser1;
-console.log(green(`Using ${isWikiLint ? 'wikilint' : 'wikiparser-node'}`));
 
 class Token implements Omit<PrismJS.Token, 'alias' | 'length' | 'greedy'> {
 	declare type: string;
@@ -32,36 +26,28 @@ class Token implements Omit<PrismJS.Token, 'alias' | 'length' | 'greedy'> {
 	}
 }
 
-const Prism = {
-	languages: {} as Record<string, unknown>,
-	tokenize(text: string, _: unknown): PrismJS.TokenStream {
-		return text;
-	},
-	Token,
-	hooks: {
-		add(): void {
-			//
+export const getParse = (wikilint?: boolean): (wikitext: string) => string => {
+	const Prism = {
+		languages: {} as Record<string, unknown>,
+		tokenize(text: string, _: unknown): PrismJS.TokenStream {
+			return text;
 		},
-	},
-} as unknown as typeof PrismJS;
-Object.assign(globalThis, {
-	Parser,
-	Prism,
-	mw: {
-		loader: {
-			load(): void {
+		Token,
+		hooks: {
+			add(): void {
 				//
 			},
 		},
-	},
-});
-registerWiki(Prism, Parser);
-
-export const parse = (wikitext: string): string => {
-	const result = Token.stringify(Prism.tokenize(wikitext, Prism.languages['wiki']!));
-	assert.strictEqual(
-		result.replaceAll(/<[^<>]+>/gu, ''),
-		esc(wikitext),
-	);
-	return result;
+	} as unknown as typeof PrismJS;
+	registerWiki(Prism, wikilint ? WikiLint : WikiParser);
+	const parse = (wikitext: string): string => {
+		const result = Token.stringify(Prism.tokenize(wikitext, Prism.languages['wiki']!));
+		assert.strictEqual(
+			result.replaceAll(/<[^<>]+>/gu, ''),
+			esc(wikitext.replaceAll(/[\0\x7F]|\r$/gmu, '')),
+		);
+		return result;
+	};
+	Object.assign(parse, {parserName: wikilint ? 'WikiLint' : 'WikiParser-Node'});
+	return parse;
 };
