@@ -10,3 +10,4 @@
 /.coderabbit.yaml
 /test/*.wiki
 /test/prof*.json
+/test/prof.*profile

@@ -1,6 +1,6 @@
 {
 	"name": "prism-wiki",
-	"version": "2.5.2",
+	"version": "2.5.3",
 	"description": "A Prism gadget for MediaWiki sites",
 	"keywords": [
 		"prism",
@@ -45,7 +45,7 @@
 		"test": "rm -rf test/dist/; tsc -p test/tsconfig.json && testUtil test/dist/test.js",
 		"test:real": "node test/dist/real.js",
 		"test:end": "pkill -x http-server",
-		"size": "awk -v a=\"$(gzip -c dist/main.min.js | wc -c)\" 'BEGIN {printf \"\\n%.1f kB\\n\", a / 1024}'"
+		"size": "mySize dist/main.min.js 1"
 	},
 	"peerDependencies": {
 		"wikilint": ">=2.10.0",
@@ -60,26 +60,25 @@
 		}
 	},
 	"dependencies": {
-		"@bhsd/common": "^4.2.0",
+		"@bhsd/common": "^5.0.0",
 		"@types/prismjs": "^1.26.6"
 	},
 	"devDependencies": {
-		"@bhsd/browser": "^2.3.1",
-		"@bhsd/code-standard": "^5.2.0",
-		"@bhsd/codemirror-mediawiki": "^4.8.2",
-		"@bhsd/nodejs": "^1.4.0",
-		"@bhsd/test-util": "^3.4.0",
-		"@oxlint/migrate": "^1.94.0",
+		"@bhsd/browser": "^2.4.0",
+		"@bhsd/code-standard": "^5.3.0",
+		"@bhsd/codemirror-mediawiki": "^4.9.0",
+		"@bhsd/nodejs": "^1.5.0",
+		"@bhsd/test-util": "^3.4.1",
 		"@types/jquery": "^3.5.34",
 		"@types/oojs-ui": "^0.50.0",
 		"esbuild": "^0.28.2",
-		"eslint": "^10.16.0",
-		"oxlint": "^1.94.0",
-		"stylelint": "^18.1.0",
-		"types-mediawiki": "^2.1.0",
+		"eslint": "^10.17.0",
+		"oxlint": "^1.96.0",
+		"stylelint": "^18.2.0",
+		"types-mediawiki": "^2.2.0",
 		"typescript": "^6.0.3",
-		"wikilint": "^3.2.0",
-		"wikiparser-node": "^2.2.1"
+		"wikilint": "^3.3.0",
+		"wikiparser-node": "^2.3.0"
 	},
 	"engines": {
 		"node": "^22.13.0 || >=24.11.0"

@@ -2,7 +2,6 @@
 if [[ $2 == 'npm' ]]
 then
 	npm publish --tag "${3-latest}"
-	git restore dist/main.min.js
 elif [[ $2 == 'gh' ]]
 then
 	gsed -n "/## v$1/,/##/{/^## .*/d;/./,\$!d;p}" CHANGELOG.md > release-notes.md
