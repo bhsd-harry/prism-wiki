@@ -9,7 +9,7 @@ then
 	rm release-notes.md
 else
 	gsed -i -E "s/\"version\": \".+\"/\"version\": \"$1\"/" package.json
-	npm run lint && npm test && npm run test:real && npm run build
+	node --run lint && node --run test && node --run test:real && node --run build
 	if [[ $? -eq 0 ]]
 	then
 		git add -A

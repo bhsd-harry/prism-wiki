@@ -1,8 +1,8 @@
 import assert from 'assert';
 import WikiParser from 'wikiparser-node';
 import WikiLint from 'wikilint';
-import registerWiki from 'prism-wiki';
 import {esc} from '@bhsd/test-util/parser';
+import registerWiki from '../../dist/wiki.js';
 import type * as PrismJS from 'prismjs';
 
 class Token implements Omit<PrismJS.Token, 'alias' | 'length' | 'greedy'> {
